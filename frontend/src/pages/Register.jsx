@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "../components/AuthLayout";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
+import API from "../services/api";
 
 const Register = () => {
   const { register, token } = useAuthStore();
@@ -149,7 +150,7 @@ const Register = () => {
               type="button"
               onClick={() =>
               (window.location.href =
-                "https://api.archivio.tech/api/auth/google")
+                `${API.defaults.baseURL}/auth/google`)
               }
               className="w-full flex items-center justify-center gap-3 bg-white border border-gray-300 py-3.5 sm:py-4 rounded-xl font-medium hover:bg-gray-50 transition-all duration-300 shadow-sm hover:shadow-md"
             >

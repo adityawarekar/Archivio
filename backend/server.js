@@ -15,12 +15,26 @@ const app = express();
 
 connectDB();
 
+const allowedOrigins = [
+  "https://archivio.tech",
+  "https://www.archivio.tech",
+  ...(process.env.NODE_ENV === "production"
+    ? []
+    : [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:5174",
+        "http://127.0.0.1:5174",
+      ]),
+  ...(process.env.CORS_ORIGINS || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+];
+
 app.use(
   cors({
-    origin: [
-      "https://archivio.tech",
-      "https://www.archivio.tech",
-    ],
+    origin: allowedOrigins,
     credentials: true,
   })
 );

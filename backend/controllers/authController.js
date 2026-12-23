@@ -104,9 +104,13 @@ exports.googleCallback = async (req, res) => {
 
 
 
-    res.redirect(
-      `https://www.archivio.tech/oauth-success?token=${token}`
-    );
+    const frontendUrl =
+      process.env.FRONTEND_URL ||
+      (process.env.NODE_ENV === "production"
+        ? "https://www.archivio.tech"
+        : "http://localhost:5173");
+
+    res.redirect(`${frontendUrl.replace(/\/$/, "")}/oauth-success?token=${token}`);
   } catch (error) {
 
     res.status(500).json({

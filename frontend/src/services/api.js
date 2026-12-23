@@ -1,7 +1,11 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "https://api.archivio.tech/api",
+  baseURL:
+    import.meta.env.VITE_API_URL ||
+    (import.meta.env.DEV
+      ? "http://localhost:5001/api"
+      : "https://api.archivio.tech/api"),
 });
 
 API.interceptors.request.use((config) => {
